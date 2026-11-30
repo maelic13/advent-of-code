@@ -10,6 +10,7 @@ target/
 venv/
 
 # files
+*.egg-info
 *.pyc
 *.txt
 Cargo.lock
