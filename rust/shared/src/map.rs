@@ -22,9 +22,11 @@ impl<T: Clone + Display + ParseElement> Map2D<T> {
                 continue;
             }
 
-            height += 1;
-            width = line.len();
             data.extend(line.chars().map(T::parse_element));
+            if height == 0 {
+                width = data.len();
+            }
+            height += 1;
         }
 
         Map2D {
@@ -38,51 +40,34 @@ impl<T: Clone + Display + ParseElement> Map2D<T> {
         y * self.width + x
     }
 
-    pub fn get(&self, x: usize, y: usize) -> &T {
-        self.data
-            .get(self.index(x, y))
-            .expect("Access into Map2D out of bounds.")
+    pub fn get(&self, x: impl TryInto<usize>, y: impl TryInto<usize>) -> Option<&T> {
+        self.data.get(self.checked_index(x, y)?)
     }
 
-    pub fn get_with_check(&self, x: usize, y: usize) -> Option<&T> {
-        if x >= self.width || y >= self.height {
-            return None;
-        }
-        self.data.get(self.index(x, y))
-    }
-
-    pub fn get_with_check_isize(&self, x: isize, y: isize) -> Option<&T> {
-        if x < 0 || y < 0 {
-            return None;
-        }
-        self.get_with_check(x as usize, y as usize)
-    }
-
-    pub fn set(&mut self, x: usize, y: usize, value: T) -> () {
-        let index = self.index(x, y);
-        self.data[index] = value;
-    }
-
-    pub fn set_with_check(&mut self, x: usize, y: usize, value: T) -> bool {
-        if x >= self.width || y >= self.height {
+    pub fn set(&mut self, x: impl TryInto<usize>, y: impl TryInto<usize>, value: T) -> bool {
+        let Some(index) = self.checked_index(x, y) else {
             return false;
-        }
-        let index = self.index(x, y);
-        self.data[index] = value;
+        };
+        let Some(cell) = self.data.get_mut(index) else {
+            return false;
+        };
+        *cell = value;
         true
     }
 
-    pub fn set_with_check_isize(&mut self, x: isize, y: isize, value: T) -> bool {
-        if x < 0 || y < 0 {
-            return false;
+    fn checked_index(&self, x: impl TryInto<usize>, y: impl TryInto<usize>) -> Option<usize> {
+        let x = x.try_into().ok()?;
+        let y = y.try_into().ok()?;
+        if x >= self.width || y >= self.height {
+            return None;
         }
-        self.set_with_check(x as usize, y as usize, value)
+        Some(self.index(x, y))
     }
 
     pub fn print_map(&self) {
         for row in 0..self.height {
             for col in 0..self.width {
-                print!("{} ", self.get(row, col));
+                print!("{} ", self.get(col, row).expect("Missing Map2D cell."));
             }
             println!();
         }

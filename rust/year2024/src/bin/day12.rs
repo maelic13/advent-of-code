@@ -116,15 +116,14 @@ fn find_areas(map: &Map2D<char>) -> Vec<Area> {
     let mut areas: Vec<Area> = vec![];
     let mut already_found_positions: HashSet<(isize, isize)> = HashSet::new();
 
-    for i in 0..map.height() as isize {
-        for j in 0..map.width() as isize {
-            if already_found_positions.contains(&(i, j)) {
+    for y in 0..map.height() as isize {
+        for x in 0..map.width() as isize {
+            let position = (x, y);
+            if already_found_positions.contains(&position) {
                 continue;
             }
-            let plant = map
-                .get_with_check_isize(i, j)
-                .expect("Getting element from map failed.");
-            let area: Area = find_area_from_position(map, (i, j), plant);
+            let plant = map.get(x, y).expect("Getting element from map failed.");
+            let area = find_area_from_position(map, position, plant);
             for position in &area.plots {
                 already_found_positions.insert(*position);
             }
@@ -143,35 +142,17 @@ fn find_area_from_position(
     let directions_to_check: Vec<(isize, isize)> = vec![(-1, 0), (1, 0), (0, -1), (0, 1)];
     let mut to_check: Vec<(isize, isize)> = vec![initial_position];
 
-    while !to_check.is_empty() {
-        let position = to_check
-            .pop()
-            .expect("Could not get position to check from vector.");
-        if map
-            .get_with_check_isize(position.0, position.1)
-            .expect("Could not get plant from position in map.")
-            != plant
-        {
-            continue;
-        }
-
+    while let Some(position) = to_check.pop() {
         for direction in &directions_to_check {
             let new_position = (position.0 + direction.0, position.1 + direction.1);
             if plots.contains(&new_position) {
                 continue;
             }
 
-            let new_plant: &char;
-            match map.get_with_check_isize(new_position.0, new_position.1) {
-                Some(found_plant) => new_plant = found_plant,
-                None => continue,
+            if map.get(new_position.0, new_position.1) == Some(plant) {
+                plots.insert(new_position);
+                to_check.push(new_position);
             }
-            if new_plant != plant {
-                continue;
-            }
-
-            plots.insert(new_position);
-            to_check.push(new_position);
         }
     }
 

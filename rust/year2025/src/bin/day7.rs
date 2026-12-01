@@ -6,7 +6,7 @@ use aoc_shared::{Map2D, read_input, report_times};
 
 fn find_start(map: &Map2D<char>) -> (usize, usize) {
     for i in 0..map.width() {
-        if *map.get(i, 0) == 'S' {
+        if map.get(i, 0usize) == Some(&'S') {
             return (i, 0);
         }
     }
@@ -20,7 +20,7 @@ fn count_splits(start_position: (usize, usize), map: &Map2D<char>) -> usize {
     let mut splits: usize = 0;
     for y in 1..map.height() {
         for x in 0..map.width() {
-            if *map.get(x, y) == '^' && active_beams[x] {
+            if map.get(x, y) == Some(&'^') && active_beams[x] {
                 splits += 1;
                 active_beams[x] = false;
                 active_beams[x + 1] = true;
@@ -55,7 +55,7 @@ fn count_realities(
 }
 
 fn expand_node(node: (usize, usize), map: &Map2D<char>) -> Vec<(usize, usize)> {
-    if *map.get(node.0, node.1) != '^' {
+    if *map.get(node.0, node.1).expect("Beam is outside the map.") != '^' {
         return vec![(node.0, node.1 + 1)];
     }
     vec![(node.0 + 1, node.1 + 1), (node.0 - 1, node.1 + 1)]

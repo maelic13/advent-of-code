@@ -15,10 +15,10 @@ struct Library {
 
 impl Library {
     fn find_guard(map: &Map2D<char>) -> Result<((isize, isize), (isize, isize)), Error> {
-        for x in 0..map.width() as isize {
-            for y in 0..map.height() as isize {
+        for y in 0..map.height() {
+            for x in 0..map.width() {
                 let element = map
-                    .get_with_check_isize(x, y)
+                    .get(x, y)
                     .expect("Could not get location from coordinates in library.");
                 if !"<>^v".contains(*element) {
                     continue;
@@ -35,7 +35,7 @@ impl Library {
                         ));
                     }
                 };
-                return Ok(((x, y), direction));
+                return Ok(((x as isize, y as isize), direction));
             }
         }
         Err(Error::new(ErrorKind::NotFound, "Guard not found."))
@@ -75,7 +75,7 @@ impl Library {
             self.guard.1 + self.direction.1,
         );
 
-        match self.map.get_with_check_isize(new_x, new_y) {
+        match self.map.get(new_x, new_y) {
             Some('#') => Ok(false),
             Some(_) => {
                 self.guard = (new_x, new_y);
@@ -107,7 +107,7 @@ impl Library {
 
         let mut obstacles: usize = 0;
         for position in new_obstacle_positions {
-            self.map.set_with_check_isize(position.0, position.1, '#');
+            self.map.set(position.0, position.1, '#');
 
             match self.move_guard() {
                 Ok(_) => {}
@@ -118,7 +118,7 @@ impl Library {
                 }
             }
 
-            self.map.set_with_check_isize(position.0, position.1, '.');
+            self.map.set(position.0, position.1, '.');
             self.guard = original_guard_position.clone();
             self.direction = original_guard_direction.clone();
             self.history.clear();
