@@ -55,8 +55,7 @@ fn main() {
     let mut stones: HashMap<String, usize> = HashMap::new();
     let file_read_time = start.elapsed();
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

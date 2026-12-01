@@ -11,8 +11,7 @@ fn main() {
     let mut firsts: Vec<usize> = vec![];
     let mut seconds: Vec<usize> = vec![];
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

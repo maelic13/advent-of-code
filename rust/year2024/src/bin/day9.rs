@@ -129,8 +129,7 @@ fn main() {
     let input = read_input("2024", "9", false).unwrap();
     let mut disk_map: Vec<char> = vec![];
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

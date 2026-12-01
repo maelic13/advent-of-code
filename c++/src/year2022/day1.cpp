@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <charconv>
 #include <chrono>
-#include <fstream>
 #include <iostream>
 #include <numeric>
+#include <ranges>
+#include <string>
 #include <vector>
 
 #include "aoc_shared.h"
@@ -14,18 +16,19 @@ auto main() -> int {
     const auto start = steady_clock::now();
 
     // read and parse file
-    ifstream file = read_input("2022", "1", false);
+    const string input = read_input("2022", "1", false);
     vector<int> sums = {};
     int sum = 0;
 
-    string line;
-    while (getline(file, line)) {
+    for (const auto line : views::split(input, '\n')) {
         if (line.empty()) {
             sums.push_back(sum);
             sum = 0;
             continue;
         }
-        sum += stoi(line);
+        int value;
+        from_chars(line.data(), line.data() + line.size(), value);
+        sum += value;
     }
     const auto file_read_time = steady_clock::now() - start;
 

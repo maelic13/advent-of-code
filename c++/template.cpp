@@ -1,5 +1,5 @@
 #include <chrono>
-#include <fstream>
+#include <ranges>
 #include <iostream>
 #include <string>
 
@@ -12,9 +12,8 @@ auto main() -> int {
     const auto start = steady_clock::now();
 
     // read and parse file
-    ifstream file = read_input("2026", "1", true);
-    string line;
-    while (getline(file, line)) {
+    const string input = read_input("2026", "1", true);
+    for (const auto line : views::split(input, '\n')) {
         if (line.empty()) continue;
     }
     const auto file_read_time = steady_clock::now() - start;

@@ -164,7 +164,7 @@ fn main() {
 
     // read and parse file
     let input = read_input("2024", "12", false).unwrap();
-    let map: Map2D<char> = Map2D::from_lines(input);
+    let map: Map2D<char> = Map2D::from_lines(input.lines());
     let file_read_time = start.elapsed();
 
     // part 1

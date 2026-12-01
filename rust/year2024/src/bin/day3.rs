@@ -38,7 +38,7 @@ fn main() {
     // read and parse file
     let input = read_input("2024", "3", false).unwrap();
 
-    let memory_sections: String = input.map(|l| l.unwrap()).collect::<Vec<_>>().join("");
+    let memory_sections: String = input.lines().collect::<Vec<_>>().join("");
     let file_read_time = start.elapsed();
 
     // part 1

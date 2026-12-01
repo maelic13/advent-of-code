@@ -64,8 +64,7 @@ fn main() {
     let input = read_input("2024", "7", false).unwrap();
     let mut equations: Vec<(usize, Vec<usize>)> = Vec::new();
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

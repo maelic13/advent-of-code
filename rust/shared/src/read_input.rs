@@ -1,6 +1,5 @@
 use std::error::Error;
-use std::fs::File;
-use std::io::{BufRead, BufReader, Lines};
+use std::fs;
 use std::path::{Path, PathBuf};
 
 fn get_input_path() -> PathBuf {
@@ -14,18 +13,12 @@ fn get_input_path() -> PathBuf {
     workspace_root.join("inputs")
 }
 
-pub fn read_input(
-    year: &str,
-    day: &str,
-    example: bool,
-) -> Result<Lines<BufReader<File>>, Box<dyn Error>> {
+pub fn read_input(year: &str, day: &str, example: bool) -> Result<String, Box<dyn Error>> {
     let mut suffix: &str = "";
     if example {
         suffix = "_ex";
     }
 
     let file_path = get_input_path().join(format!("{}/day{}{}.txt", year, day, suffix));
-    let file = File::open(&file_path)?;
-    let reader = BufReader::new(file);
-    Ok(reader.lines())
+    Ok(fs::read_to_string(file_path)?)
 }

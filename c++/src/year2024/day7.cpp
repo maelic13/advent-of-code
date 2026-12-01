@@ -1,8 +1,8 @@
 #include <charconv>
 #include <chrono>
-#include <fstream>
 #include <functional>
 #include <iostream>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -84,13 +84,12 @@ auto main() -> int {
     const auto start = steady_clock::now();
 
     // read and parse file
-    ifstream file = read_input("2024", "7", false);
+    const string input = read_input("2024", "7", false);
     vector<pair<size_t, vector<size_t>>> equations;
-    string line;
 
-    while (getline(file, line)) {
+    for (const auto line : views::split(input, '\n')) {
         if (line.empty()) continue;
-        equations.emplace_back(parse_line(line));
+        equations.emplace_back(parse_line(string_view(line)));
     }
     const auto file_read_time = steady_clock::now() - start;
 

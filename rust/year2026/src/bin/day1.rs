@@ -1,5 +1,4 @@
 use std::cmp::Reverse;
-use std::collections::HashMap;
 use std::error::Error;
 use std::time::Instant;
 
@@ -11,19 +10,22 @@ fn main() -> Result<(), Box<dyn Error>> {
     // read and parse file
     let input = read_input("2026", "1", false)?;
 
-    let mut items: HashMap<usize, usize> = HashMap::new();
-    for line in input {
-        let line = line?;
+    let mut items = [0usize; 1000];
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }
         let value = line.parse::<usize>()?;
-        *items.entry(value).or_insert(0) += 1;
+        items[value] += 1;
     }
     let file_read_time = start.elapsed();
 
     // part 1
-    let mut items_sorted: Vec<_> = items.into_iter().collect();
+    let mut items_sorted: Vec<_> = items
+        .into_iter()
+        .enumerate()
+        .filter(|&(_, count)| count > 0)
+        .collect();
     items_sorted.sort_unstable_by_key(|(_, count)| Reverse(*count));
     let part1_result: usize = items_sorted[0].0 * items_sorted[1].0 * items_sorted[2].0;
     let part1_time = start.elapsed();

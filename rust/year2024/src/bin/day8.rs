@@ -100,7 +100,7 @@ fn main() {
     // read and parse file
     let input = read_input("2024", "8", false).unwrap();
 
-    let map: Vec<Vec<char>> = input.map(|line| line.unwrap().chars().collect()).collect();
+    let map: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let file_read_time = start.elapsed();
 
     // part 1

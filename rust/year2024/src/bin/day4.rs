@@ -116,12 +116,11 @@ fn main() {
     let input = read_input("2024", "4", false).unwrap();
     let mut word_search: Vec<String> = vec![];
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }
-        word_search.push(line);
+        word_search.push(line.to_string());
     }
     let file_read_time = start.elapsed();
 

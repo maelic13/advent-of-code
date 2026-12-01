@@ -127,9 +127,9 @@ fn main() {
     let input = read_input("2022", "2", false).unwrap();
     let mut data: Vec<Vec<String>> = vec![];
 
-    for line in input {
+    for line in input.lines() {
         let mut buff: Vec<String> = vec![];
-        for char in line.unwrap().split(' ') {
+        for char in line.split(' ') {
             buff.push(char.to_string());
         }
         data.push(buff);

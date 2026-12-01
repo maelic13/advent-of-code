@@ -87,8 +87,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut a_button: (isize, isize) = (0, 0);
     let mut b_button: (isize, isize) = (0, 0);
 
-    for (i, line) in input.into_iter().enumerate() {
-        let line = line?;
+    for (i, line) in input.lines().enumerate() {
         if line.is_empty() {
             continue;
         }

@@ -9,6 +9,7 @@ add_library(infra STATIC
         src/infra/read_input.cpp
         src/infra/report_times.cpp)
 target_include_directories(infra PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/infra")
+target_compile_definitions(infra PRIVATE INPUTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../inputs")
 
 # Automatically discover year directories and create targets.
 file(GLOB YEAR_DIRS CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/src "${CMAKE_CURRENT_SOURCE_DIR}/src/year[0-9][0-9][0-9][0-9]")

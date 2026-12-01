@@ -7,10 +7,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     let start = Instant::now();
 
     // read and parse file
-    let input = read_input("2024", "1", true)?;
+    let input = read_input("2026", "1", true)?;
 
-    for line in input {
-        let line = line?;
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

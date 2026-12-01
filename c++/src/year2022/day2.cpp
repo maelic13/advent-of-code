@@ -1,7 +1,8 @@
 #include <algorithm>
 #include <chrono>
-#include <fstream>
 #include <iostream>
+#include <ranges>
+#include <string>
 #include <tuple>
 #include <vector>
 
@@ -81,13 +82,14 @@ auto main() -> int {
     auto start = steady_clock::now();
 
     // read and parse file
-    ifstream file = read_input("2022", "2", false);
-    string line;
+    const string input = read_input("2022", "2", false);
     vector<string> data;
 
-    while (getline(file, line)) {
+    for (const auto line : views::split(input, '\n')) {
+        if (line.empty()) continue;
+
         string item;
-        const char* currentChar = line.c_str();
+        const char* currentChar = line.data();
 
         for (int i = 0; i < 3; i++) {
             if (*currentChar != ' ') item += *currentChar;

@@ -67,8 +67,7 @@ fn main() {
     let input = read_input("2024", "10", false).unwrap();
     let mut map: Vec<Vec<usize>> = vec![];
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }

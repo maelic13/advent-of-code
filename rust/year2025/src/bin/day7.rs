@@ -66,7 +66,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // read and parse file
     let input = read_input("2025", "7", false)?;
-    let map: Map2D<char> = Map2D::from_lines(input);
+    let map: Map2D<char> = Map2D::from_lines(input.lines());
     let start_position = find_start(&map);
     let file_read_time = start.elapsed();
 

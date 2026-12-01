@@ -1,7 +1,6 @@
 use std::clone::Clone;
 use std::fmt::Display;
-use std::fs::File;
-use std::io::{BufReader, Lines};
+use std::str::Lines;
 
 #[derive(Clone)]
 pub struct Map2D<T> {
@@ -11,13 +10,12 @@ pub struct Map2D<T> {
 }
 
 impl<T: Clone + Display + ParseElement> Map2D<T> {
-    pub fn from_lines(lines: Lines<BufReader<File>>) -> Self {
+    pub fn from_lines(lines: Lines) -> Self {
         let mut data: Vec<T> = vec![];
         let mut width: usize = 0;
         let mut height: usize = 0;
 
         for line in lines {
-            let line = line.expect("Failed to read line");
             if line.is_empty() {
                 continue;
             }

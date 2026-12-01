@@ -10,8 +10,7 @@ fn main() {
     let mut sums: Vec<usize> = vec![];
     let mut buff: usize = 0;
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             sums.push(buff);
             buff = 0;

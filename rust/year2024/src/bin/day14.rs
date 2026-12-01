@@ -1,8 +1,6 @@
 use std::collections::HashSet;
 use std::error::Error;
 use std::fmt::{Display, Formatter, Result as FmtResult};
-use std::fs::File;
-use std::io::{BufReader, Lines};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
@@ -33,11 +31,10 @@ impl Robot {
     }
 }
 
-fn parse_input(input: Lines<BufReader<File>>) -> Result<Vec<Robot>, Box<dyn Error>> {
+fn parse_input(input: &str) -> Result<Vec<Robot>, Box<dyn Error>> {
     let mut robots: Vec<Robot> = vec![];
 
-    for line in input {
-        let line = line?;
+    for line in input.lines() {
         if line.is_empty() {
             continue;
         }
@@ -142,7 +139,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let is_example: bool = false;
     let input = read_input("2024", "14", is_example)?;
 
-    let mut robots: Vec<Robot> = parse_input(input)?;
+    let mut robots: Vec<Robot> = parse_input(&input)?;
     let mut map_size: (isize, isize) = (101, 103);
     if is_example {
         map_size = (11, 7);

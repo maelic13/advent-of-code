@@ -69,8 +69,7 @@ fn main() {
     let mut rules: Vec<Vec<usize>> = Vec::new();
     let mut updates: Vec<Vec<usize>> = Vec::new();
 
-    for line in input {
-        let line = line.unwrap();
+    for line in input.lines() {
         if line.is_empty() {
             rules_processed = true;
             continue;
