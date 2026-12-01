@@ -10,6 +10,7 @@ target/
 venv/
 
 # files
+*.DS_Store
 *.egg-info
 *.pyc
 *.txt
