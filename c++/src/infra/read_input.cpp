@@ -1,31 +1,29 @@
+#include "read_input.h"
+
 #include <filesystem>
-#include <fstream>
 #include <stdexcept>
-#include <string>
 
-using namespace std;
-using namespace std::filesystem;
+namespace fs = std::filesystem;
 
-auto get_input_path() -> path {
-    path current = current_path();
-    while (true) {
-        if (exists(current / "inputs") && is_directory(current / "inputs"))
-            return current / "inputs";
+namespace {
 
-        if (current.has_parent_path())
-            current = current.parent_path();
-        else
-            break;
+auto get_input_path() -> fs::path {
+    const auto start = fs::current_path();
+    for (auto current = start;; current = current.parent_path()) {
+        if (const auto inputs = current / "inputs"; fs::is_directory(inputs)) return inputs;
+        if (current == current.root_path()) break;
     }
-    throw runtime_error("Inputs not found.");
+    throw std::runtime_error("Inputs directory not found from: " + start.string());
 }
 
-auto read_input(const string& year, const string& day, const bool example) -> ifstream {
-    const std::string suffix = example ? "_ex" : "";
-    const path filePath = get_input_path() / year / ("day" + day + suffix + ".txt");
+}  // namespace
 
-    ifstream file(filePath);
-    if (!file)
-        throw runtime_error("Failed to open file: " + filePath.string());
+auto read_input(const std::string& year, const std::string& day, const bool example)
+    -> std::ifstream {
+    const auto suffix = example ? "_ex" : "";
+    const auto file_path = get_input_path() / year / ("day" + day + suffix + ".txt");
+
+    std::ifstream file(file_path);
+    if (!file) throw std::runtime_error("Failed to open file: " + file_path.string());
     return file;
 }

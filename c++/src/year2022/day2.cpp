@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -76,7 +77,7 @@ class RPSPlayer {
     }
 };
 
-auto main() -> void {
+auto main() -> int {
     auto start = steady_clock::now();
 
     // read and parse file
@@ -90,7 +91,7 @@ auto main() -> void {
 
         for (int i = 0; i < 3; i++) {
             if (*currentChar != ' ') item += *currentChar;
-            *currentChar++;
+            ++currentChar;
         }
         data.push_back(item);
     }

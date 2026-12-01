@@ -1,5 +1,7 @@
+#include <chrono>
 #include <fstream>
 #include <iostream>
+#include <string>
 
 #include "aoc_shared.h"
 
@@ -10,7 +12,7 @@ auto main() -> int {
     const auto start = steady_clock::now();
 
     // read and parse file
-    ifstream file = read_input("2024", "1", true);
+    ifstream file = read_input("2026", "1", true);
     string line;
     while (getline(file, line)) {
         if (line.empty()) continue;
@@ -26,7 +28,7 @@ auto main() -> int {
     const auto part2_time = steady_clock::now() - start;
 
     // report results and times
-    cout << part1_result << endl;
-    cout << part2_result << endl;
+    cout << part1_result << '\n';
+    cout << part2_result << '\n';
     report_times(file_read_time, part1_time, part2_time);
 }

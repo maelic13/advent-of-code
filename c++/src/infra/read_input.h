@@ -1,10 +1,9 @@
 #ifndef READ_INPUT_H
 #define READ_INPUT_H
 
+#include <fstream>
 #include <string>
 
-using namespace std;
+auto read_input(const std::string& year, const std::string& day, bool example) -> std::ifstream;
 
-auto read_input(const string& year, const string& day, bool example) -> ifstream;
-
-#endif //READ_INPUT_H
+#endif  // READ_INPUT_H

@@ -1,8 +1,10 @@
+#include <charconv>
 #include <chrono>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "aoc_shared.h"
@@ -12,13 +14,13 @@ using namespace std::chrono;
 
 pair<bool, size_t> is_valid(const size_t current_index,  // NOLINT(*-no-recursion)
                             const size_t current_result, const size_t expected_result,
-                            const vector<size_t> &numbers,
-                            const vector<function<size_t(size_t, size_t)>> &available_operands) {
+                            const vector<size_t>& numbers,
+                            const vector<function<size_t(size_t, size_t)>>& available_operands) {
     if (current_index == numbers.size() || current_result > expected_result) {
         return {current_result == expected_result, current_result};
     }
 
-    for (const auto &operand : available_operands) {
+    for (const auto& operand : available_operands) {
         auto [ok, res] =
             is_valid(current_index + 1, operand(current_result, numbers[current_index]),
                      expected_result, numbers, available_operands);
@@ -29,10 +31,10 @@ pair<bool, size_t> is_valid(const size_t current_index,  // NOLINT(*-no-recursio
     return {false, 0};
 }
 
-auto count_valid(const vector<pair<size_t, vector<size_t>>> &equations,
-                 const vector<function<size_t(size_t, size_t)>> &available_operands) -> size_t {
+auto count_valid(const vector<pair<size_t, vector<size_t>>>& equations,
+                 const vector<function<size_t(size_t, size_t)>>& available_operands) -> size_t {
     size_t count = 0;
-    for (const auto &[target, numbers] : equations) {
+    for (const auto& [target, numbers] : equations) {
         if (auto [ok, res] = is_valid(1, numbers[0], target, numbers, available_operands); ok) {
             count += res;
         }
@@ -63,8 +65,8 @@ auto parse_line(string_view input) -> pair<size_t, vector<size_t>> {
 
     vector<size_t> numbers;
     const string_view rest = input.substr(colon_pos + 1);
-    const char *str = rest.data();
-    const char *end = rest.data() + rest.size();
+    const char* str = rest.data();
+    const char* end = rest.data() + rest.size();
 
     while (str < end) {
         while (str < end && *str == ' ') ++str;
