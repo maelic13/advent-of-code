@@ -1,8 +1,6 @@
 #include <chrono>
 #include <iostream>
-#include <ranges>
 #include <string>
-#include <unordered_map>
 
 #include "aoc_shared.h"
 
@@ -25,24 +23,6 @@ static auto measure_travelled_distance(const string& program) -> int {
     return distance_travelled;
 }
 
-static auto find_max_travel_distance(const string& program) -> int {
-    constexpr string checkpoints = "roygbv";
-    int travel_distance = 0;
-
-    std::unordered_map<char, int> checkpoint_counts;
-    for (int i = 0; i < program.length(); i++) {
-        checkpoint_counts[program[i]]++;
-    }
-
-    for (int i = 0; i < checkpoints.length(); i++) {
-        if (checkpoint_counts[checkpoints[i]] > 0) {
-            travel_distance += (checkpoint_counts[checkpoints[i]] - 1) * 6 + 5;
-        }
-    }
-
-    return travel_distance;
-}
-
 auto main() -> int {
     const auto start = steady_clock::now();
 
@@ -55,7 +35,7 @@ auto main() -> int {
     const auto part1_time = steady_clock::now() - start;
 
     // part 2
-    auto part2_result = find_max_travel_distance(program);
+    const auto part2_result = 6 * program.length() - 5;
     const auto part2_time = steady_clock::now() - start;
 
     // report results and times

@@ -19,11 +19,11 @@ auto main() -> int {
     const auto file_read_time = steady_clock::now() - start;
 
     // part 1
-    auto part1_result = 0;
+    const auto part1_result = 0;
     const auto part1_time = steady_clock::now() - start;
 
     // part 2
-    auto part2_result = 0;
+    const auto part2_result = 0;
     const auto part2_time = steady_clock::now() - start;
 
     // report results and times
