@@ -1,5 +1,6 @@
 #include <chrono>
 #include <iostream>
+#include <stdexcept>
 #include <string>
 
 #include "aoc_shared.h"
@@ -8,18 +9,27 @@ using namespace std;
 using namespace std::chrono;
 
 static auto measure_travelled_distance(const string& program) -> int {
-    constexpr string checkpoints = "roygbvroygbv";
     int current_position = 0;
     int distance_travelled = 0;
-    for (int i = 0; i < program.length(); i++) {
-        int distance = 0;
-        for (int j = current_position; checkpoints[j] != program[i] || distance == 0; j++) {
-            current_position++;
-            distance++;
+
+    for (const char target : program) {
+        int position;
+        switch (target) {
+            case 'r': position = 0; break;
+            case 'o': position = 1; break;
+            case 'y': position = 2; break;
+            case 'g': position = 3; break;
+            case 'b': position = 4; break;
+            case 'v': position = 5; break;
+            default: throw invalid_argument("No matching checkpoint");
         }
-        current_position = current_position % 6;
+
+        const int wrap_offset = position <= current_position ? 6 : 0;
+        const int distance = wrap_offset + position - current_position;
+        current_position = position;
         distance_travelled += distance;
     }
+
     return distance_travelled;
 }
 
