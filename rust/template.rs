@@ -17,11 +17,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     let file_read_time = start.elapsed();
 
     // part 1
-    let part1_result: isize = 0;
+    let part1_result: usize = 0;
     let part1_time = start.elapsed();
 
     // part 2
-    let part2_result: isize = 0;
+    let part2_result: usize = 0;
     let part2_time = start.elapsed();
 
     // report results and times
